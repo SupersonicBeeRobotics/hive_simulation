@@ -1,14 +1,20 @@
-# hive_simulation
+# Hive Simulation
 
-Hive in Gazebo (Jetty, with ROS 2 Lyrical). Separate repository so the robot computer never
-pulls in a simulator. Depends on `hive_description` and `hive_controllers`; nothing depends on it.
+> **Not ready.** Hive is a placeholder for a future robot. There is no physical Hive yet, the model is a simple box, and the robot launch runs on mock hardware only. Nothing here is tested on real hardware or ready to use. It exists to keep the repository structure in place.
 
-- `urdf/robot_gz.urdf.xacro` wraps the selected description and adds the `gz_ros2_control` plugin.
-- `config/sim_overrides.yaml` is loaded after the hardware controller settings: `use_sim_time`, slip tuning.
+Gazebo simulation of the Hive robot. Not needed on the robot computer.
 
-Develop it from the `hive_robot` devcontainer, which imports this repository. By hand:
+## Usage
 
 ```bash
-ros2 launch hive_simulation sim.launch.py          # gui:=false for headless
+ros2 launch hive_simulation sim.launch.py             # gui:=false for headless
 ros2 launch hive_controllers teleop_keyboard.launch.py use_sim_time:=true
 ```
+
+The `hive_robot` dev container clones and builds this repository.
+
+## Files
+
+- **urdf/robot_gz.urdf.xacro**: Adds the Gazebo control plugin to the robot description
+- **config/sim_overrides.yaml**: Simulation settings on top of the robot controller configuration
+- **launch/sim.launch.py**: Starts Gazebo, spawns the robot and the controllers
