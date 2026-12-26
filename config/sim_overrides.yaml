@@ -1,0 +1,9 @@
+# Loaded after controllers.yaml and the description's drive.yaml.
+/**:
+  ros__parameters:
+    use_sim_time: true
+
+drive_controller:
+  ros__parameters:
+    # Skid steering slips in simulation; calibrate against measured turns.
+    wheel_separation_multiplier: 1.2
